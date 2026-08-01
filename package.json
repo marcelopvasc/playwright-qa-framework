@@ -12,7 +12,7 @@
     "report": "allure generate ./allure-results --clean -o ./allure-report && allure open ./allure-report",
     "report:ci": "allure generate ./allure-results --clean -o ./allure-report",
     "lint": "eslint . --ext .ts",
-    "lint:pom": "tsx scripts/pom-review.ts",
+    "code:review": "tsx scripts/code-review.ts",
     "typecheck": "tsc --noEmit"
   },
   "keywords": ["playwright", "typescript", "qa", "automation", "pom", "allure"],

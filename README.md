@@ -18,9 +18,12 @@ Limestone Digital AQA test task. One UI test (saucedemo) and one API test
 - **Project matrix + parallel** — `setup` → `ui` / `api` projects, fully parallel.
 - **Response-schema validation** — Zod contracts for the API responses.
 - **Allure reporting** and a **GitHub Actions** workflow.
-- **AI POM-review skill** — a static analyzer (`npm run lint:pom`) that enforces
-  the conventions (no xpath/css, no sleeps, inline semantic locators, tests hold
-  behaviour only). Runs in CI.
+- **AI code-review skill (artifact analysis) — _simulated_** — a static analyzer
+  (`npm run code:review`) that reviews the automation artifacts against the
+  framework's conventions (no xpath/css, no sleeps, inline semantic locators,
+  tests hold behaviour only, POM followed). Runs in CI as the "AI artifact
+  analysis" stage. **This is a deliberate simulation of an AI skill, not a real
+  LLM-backed one** — see the note below.
 
 ## Install
 
@@ -47,14 +50,21 @@ npm run report           # generate + open the Allure report
 
 The HTML Playwright report is also written to `playwright-report/`.
 
-## POM review (AI skill)
+## Code review (AI artifact analysis)
 
 ```bash
-npm run lint:pom
+npm run code:review
 ```
 
 Fails the build if any test/page object breaks the conventions (xpath, css,
 sleeps, locators leaking into tests, raw `page.` use in specs).
+
+> **This is a _simulated_ AI skill, not a real one.** It's a deterministic
+> static analyzer that encodes the review a senior would do, as regex rules. A
+> real AI skill would ship a `SKILL.md` rubric and call an LLM on the diff for
+> semantic review — I skipped that for the time box. The simulation still gives
+> a real CI gate with no API key, cost, or flakiness, and shows exactly where
+> the LLM layer would plug in.
 
 ## Project layout
 
@@ -70,8 +80,8 @@ tests/
   auth.setup.ts                 shared storageState login
   ui/cart.spec.ts               UI: login (shared) + add to cart + verify
   api/jsonplaceholder.spec.ts   API: GET + contract assertions
-scripts/pom-review.ts           AI POM-review skill
-.github/workflows/ci.yml        CI: tests + Allure upload + POM review
+scripts/code-review.ts          AI code-review skill (artifact analysis)
+.github/workflows/ci.yml        CI: tests + Allure upload + AI artifact analysis
 postman/                        Part 2 collection + environment
 sql/                            Part 3 query
 ```
@@ -89,7 +99,7 @@ sql/                            Part 3 query
   negative-path coverage — the task asks for structure over coverage, so I kept
   one meaningful test per layer and invested in the scaffolding.
 - **With more time**: cross-browser projects, API mocking for isolation, a
-  richer factory (Faker), trace-on-CI dashboards, and expanding the POM-review
+  richer factory (Faker), trace-on-CI dashboards, and expanding the code-review
   skill into an LLM-backed reviewer for semantic (not just regex) checks.
 
 ## Parts 2 & 3

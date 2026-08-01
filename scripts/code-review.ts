@@ -1,9 +1,14 @@
 /**
- * AI-assisted Page Object Model reviewer (PSDK — POM guardrail).
+ * Code reviewer — automation artifact analysis ("AI skill", simulated).
  *
- * A lightweight static analyzer that validates the codebase follows the POM
- * conventions this framework commits to. It runs in CI and locally
- * (`npm run lint:pom`). Rules:
+ * NOTE (honesty): this is NOT a real AI/LLM-backed reviewer. It's a deterministic
+ * static analyzer that *simulates* the skill — it encodes the review rules a
+ * senior would apply, as regex checks. A real AI skill would ship a SKILL.md
+ * rubric and call an LLM on the diff for semantic review; that was deliberately
+ * skipped for the time box. This stand-in still adds real value (a hard CI gate,
+ * no API key/cost/flakiness) and shows the intent + where the LLM layer would plug in.
+ *
+ * Runs in CI and locally (`npm run code:review`). Rules:
  *
  *   1. No XPath locators.                       (`page.locator('//...')`, `xpath=`)
  *   2. No raw CSS/text engine selectors.        (`locator('.x')`, `#id`, `css=`)
@@ -102,11 +107,11 @@ for (const file of files) {
 
 // Report
 if (findings.length === 0) {
-  console.log('✅ POM review passed — no violations found.');
+  console.log('✅ Code review passed — no violations found.');
   process.exit(0);
 }
 
-console.error(`❌ POM review found ${findings.length} violation(s):\n`);
+console.error(`❌ Code review found ${findings.length} violation(s):\n`);
 for (const f of findings) {
   console.error(`  ${f.file}:${f.line}  [${f.rule}] ${f.detail}`);
 }

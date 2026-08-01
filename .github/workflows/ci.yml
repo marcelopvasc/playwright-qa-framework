@@ -50,8 +50,8 @@ jobs:
           path: playwright-report
           retention-days: 14
 
-  pom-review:
-    name: AI POM review
+  artifact-analysis:
+    name: AI artifact analysis
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -61,5 +61,5 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - name: Enforce Page Object Model conventions
-        run: npm run lint:pom
+      - name: Analyze automation artifacts (conventions, locators, sleeps)
+        run: npm run code:review
