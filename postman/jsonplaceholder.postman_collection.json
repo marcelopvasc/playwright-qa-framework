@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "JSONPlaceholder — QA Test Task",
+    "description": "Part 2: two GET requests with status + non-empty key-property assertions. Host comes from the {{baseUrl}} environment variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET users",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": ["{{baseUrl}}"],
+          "path": ["users"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const users = pm.response.json();",
+              "",
+              "pm.test('Response is a non-empty array', function () {",
+              "    pm.expect(users).to.be.an('array').that.is.not.empty;",
+              "});",
+              "",
+              "const requiredKeys = ['id', 'name', 'username', 'email'];",
+              "",
+              "pm.test('Every user has non-empty key properties', function () {",
+              "    users.forEach(function (user, index) {",
+              "        requiredKeys.forEach(function (key) {",
+              "            pm.expect(user[key], 'user[' + index + '].' + key).to.not.be.oneOf([undefined, null, '']);",
+              "        });",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET posts of user 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts?userId=1",
+          "host": ["{{baseUrl}}"],
+          "path": ["posts"],
+          "query": [{ "key": "userId", "value": "1" }]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const posts = pm.response.json();",
+              "",
+              "pm.test('Response is a non-empty array', function () {",
+              "    pm.expect(posts).to.be.an('array').that.is.not.empty;",
+              "});",
+              "",
+              "const requiredKeys = ['userId', 'id', 'title', 'body'];",
+              "",
+              "pm.test('Every post has non-empty key properties', function () {",
+              "    posts.forEach(function (post, index) {",
+              "        requiredKeys.forEach(function (key) {",
+              "            pm.expect(post[key], 'post[' + index + '].' + key).to.not.be.oneOf([undefined, null, '']);",
+              "        });",
+              "    });",
+              "});",
+              "",
+              "pm.test('Every post belongs to userId 1', function () {",
+              "    posts.forEach(function (post) {",
+              "        pm.expect(post.userId).to.eql(1);",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
